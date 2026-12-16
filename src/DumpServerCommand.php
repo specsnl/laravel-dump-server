@@ -39,8 +39,6 @@ class DumpServerCommand extends Command
 
     /**
      * DumpServerCommand constructor.
-     *
-     * @return void
      */
     public function __construct(DumpServer $dumpServer)
     {
