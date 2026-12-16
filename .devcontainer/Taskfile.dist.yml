@@ -1,0 +1,13 @@
+version: "3"
+
+dotenv: ['.env']
+
+silent: true
+
+tasks:
+  dc:down:
+    desc: Cleanup Devcontainer including volumes
+    vars:
+      PROJECT_NAME: '{{.ROOT_DIR | printf "%s/.." | clean | base | printf "%s_devcontainer"}}'
+    cmds:
+      - docker compose --project-name {{.PROJECT_NAME}} down --volumes
