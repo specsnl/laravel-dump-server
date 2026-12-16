@@ -26,8 +26,6 @@ class RequestContextProvider implements ContextProviderInterface
 
     /**
      * RequestContextProvider constructor.
-     *
-     * @return void
      */
     public function __construct(?Request $currentRequest = null)
     {

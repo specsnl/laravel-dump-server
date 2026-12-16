@@ -20,8 +20,6 @@ class Dumper
 
     /**
      * Dumper constructor.
-     *
-     * @return void
      */
     public function __construct(?Connection $connection = null)
     {
@@ -39,7 +37,7 @@ class Dumper
             $data = $this->createVarCloner()->cloneVar($value);
 
             if ($this->connection === null || $this->connection->write($data) === false) {
-                $dumper = in_array(PHP_SAPI, ['cli', 'phpdbg']) ? new CliDumper : new HtmlDumper;
+                $dumper = in_array(PHP_SAPI, ['cli', 'phpdbg'], true) ? new CliDumper : new HtmlDumper;
                 $dumper->dump($data);
             }
         } else {
